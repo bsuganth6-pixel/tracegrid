@@ -1,0 +1,152 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tracegrid-backend"
+version = "0.1.0"
+description = "TRACEGRID Backend - Supply Chain Intelligence Platform"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # FastAPI & Web Framework
+    "fastapi>=0.109.0",
+    "uvicorn[standard]>=0.27.0",
+    "starlette>=0.36.0",
+
+    # Database
+    "sqlalchemy>=2.0.25",
+    "alembic>=1.13.0",
+    "asyncpg>=0.29.0",
+    "psycopg2-binary>=2.9.9",
+
+    # Pydantic & Validation
+    "pydantic>=2.5.3",
+    "pydantic-settings>=2.1.0",
+    "pydantic-extra-types>=2.4.0",
+
+    # Authentication & Security
+    "python-jose[cryptography]>=3.3.0",
+    "passlib[bcrypt]>=1.7.4",
+    "bcrypt>=4.1.0",
+    "cryptography>=41.0.0",
+
+    # Task Queue & Caching
+    "celery>=5.3.6",
+    "redis>=5.0.1",
+
+    # External Services
+    "dnspython>=2.4.2",
+    "python-whois>=0.8.0",
+    "python-multipart>=0.0.6",
+
+    # Data Processing & Export
+    "openpyxl>=3.1.2",
+    "pandas>=2.1.4",
+    "reportlab>=4.0.8",
+    "weasyprint>=60.0",
+
+    # AI/ML
+    "ollama>=0.2.0",
+    "langgraph>=0.0.40",
+
+    # HTTP Client
+    "httpx>=0.26.0",
+    "tenacity>=8.2.3",
+
+    # Observability
+    "structlog>=24.1.0",
+    "prometheus-client>=0.19.0",
+
+    # Utilities
+    "python-dotenv>=1.0.0",
+    "email-validator>=2.1.0",
+    "python-slugify>=8.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.4",
+    "pytest-asyncio>=0.23.3",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.12.0",
+    "httpx>=0.26.0",
+    "faker>=22.0.0",
+    "black>=23.12.0",
+    "ruff>=0.1.15",
+    "mypy>=1.8.0",
+    "pre-commit>=3.6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "I", "W", "UP", "B", "C4", "T20"]
+ignore = ["E501", "B008"]
+per-file-ignores = {"tests/*" = ["S101", "S106", "T201"]}
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = true
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+strict_optional = true
+show_error_codes = true
+pretty = true
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+include = "\\.pyi?$"
+extend-exclude = """
+/(
+  # directories
+  \\.eggs
+  | \\.git
+  | \\.hg
+  | \\.mypy_cache
+  | \\.tox
+  | \\.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+"""
+
+[tool.coverage.run]
+source = ["app"]
+omit = [
+    "*/tests/*",
+    "*/migrations/*",
+    "*/scripts/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
